@@ -1,14 +1,16 @@
 package com.konveyor;
 
 import java.io.IOException;
+import java.io.Serial;
 import java.util.Optional;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 public class LibraryServlet extends HttpServlet {
+  @Serial
   private static final long serialVersionUID = 1L;
   private Library library = new Library();
 
