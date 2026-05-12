@@ -6,7 +6,7 @@
     <title>Library Management</title>
     <script>
         async function fetchBooks() {
-            const response = await fetch('/migrationex/library');
+            const response = await fetch('/library');
             const text = await response.text();
             document.getElementById('bookList').innerText = text;
         }
@@ -20,7 +20,7 @@
                 return;
             }
 
-            await fetch('/migrationex/library', {
+            await fetch('/library', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: `title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}`
@@ -36,7 +36,7 @@
                 return;
             }
 
-            await fetch(`/migrationex/library?title=${encodeURIComponent(title)}`, {
+            await fetch(`/library?title=${encodeURIComponent(title)}`, {
                 method: 'DELETE'
             });
 
@@ -50,7 +50,7 @@
                 return;
             }
 
-            const response = await fetch(`/migrationex/library?title=${encodeURIComponent(title)}`);
+            const response = await fetch(`/library?title=${encodeURIComponent(title)}`);
             const text = await response.text();
             document.getElementById('foundBook').innerText = text;
         }
